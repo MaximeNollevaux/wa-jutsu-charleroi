@@ -2,13 +2,15 @@ import { Metadata } from 'next'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { BlocReservation } from '@/components/reservation/BlocReservation'
+import { faqMethodeWaJutsu } from './faq'
 
 // Le titre et la description vivent ICI, pas dans layout.tsx : en App Router,
 // les metadonnees de la page ecrasent celles du layout. Les layouts en
 // declaraient aussi, et personne ne les a jamais vues.
 export const metadata: Metadata = {
-  title: 'La méthode Wa-Jutsu — Art martial japonais sans compétition',
-  description: 'Méthode de ju-jutsu traditionnel créée en 1982 par Maître J.J. Quero, sans compétition ni classement. Cours à Marcinelle, dès 10 €/mois.',
+  title: 'Méthode Wa-Jutsu : qu\'est-ce que c\'est ?',
+  description:
+    'Méthode Wa-Jutsu : ju-jutsu traditionnel sans compétition à Marcinelle. Dès 10 €/mois, premier mois d\'essai gratuit. Affilié AEJT.',
 }
 
 const grades = [
@@ -51,14 +53,14 @@ export default function LeWaJutsuPage() {
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-primary font-heading font-semibold uppercase tracking-widest mb-4">
-            L'Art de l'Harmonie
+            L&apos;Art de l&apos;Harmonie · Marcinelle
           </p>
           <h1 className="font-heading font-extrabold text-5xl md:text-6xl uppercase mb-6">
-            La méthode Wa-Jutsu
+            Qu&apos;est-ce que la méthode Wa-Jutsu&nbsp;?
           </h1>
           <p className="text-dark-300 text-xl max-w-3xl mx-auto">
             Un art martial traditionnel japonais non compétitif, axé sur la transformation personnelle
-            et le développement d'une self-défense efficace.
+            et le développement d&apos;une self-défense efficace. Cours à Marcinelle, dès 10&nbsp;€/mois.
           </p>
 
           {/* L'action des le premier ecran : le visiteur venu d'une annonce ne
@@ -78,7 +80,7 @@ export default function LeWaJutsuPage() {
             <div>
               <SectionHeader
                 subtitle="Philosophie"
-                title="L'Harmonie du Corps et de l'Esprit"
+                title="Que signifie la méthode Wa-Jutsu ?"
                 centered={false}
               />
               <p className="text-dark-300 mb-6">
@@ -134,7 +136,7 @@ export default function LeWaJutsuPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             subtitle="Les techniques"
-            title="Ce que vous apprendrez"
+            title="Quelles techniques apprend-on ?"
             description="La méthode Wa-Jutsu englobe un large éventail de techniques issues du Ju-Jutsu traditionnel."
           />
 
@@ -207,7 +209,7 @@ export default function LeWaJutsuPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             subtitle="Système de grades"
-            title="La progression"
+            title="Comment progresse-t-on ?"
             description="Un parcours structuré pour suivre votre évolution, des premiers pas jusqu'à la maîtrise."
           />
 
@@ -248,7 +250,7 @@ export default function LeWaJutsuPage() {
             <div>
               <SectionHeader
                 subtitle="Notre affiliation"
-                title="L'AEJT"
+                title="À quelle fédération le club est-il affilié ?"
                 centered={false}
               />
               <p className="text-dark-300 mb-6">
@@ -268,11 +270,31 @@ export default function LeWaJutsuPage() {
         </div>
       </section>
 
+      {/* FAQ — même source que le JSON-LD du layout */}
+      <section id="faq" className="py-20 lg:py-28 bg-dark-700">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            subtitle="Questions fréquentes"
+            title="Ce que l'on demande sur la méthode Wa-Jutsu"
+          />
+          <div className="space-y-6">
+            {faqMethodeWaJutsu.map((item) => (
+              <div key={item.question} className="bg-dark-800 border border-dark-600 p-6">
+                <h3 className="font-heading font-bold text-lg text-primary mb-3">
+                  {item.question}
+                </h3>
+                <p className="text-dark-300">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-20 bg-primary text-on-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-heading font-extrabold text-3xl md:text-4xl uppercase mb-6">
-            Prêt à découvrir la méthode Wa-Jutsu ?
+            Envie d&apos;essayer la méthode Wa-Jutsu ?
           </h2>
           <p className="text-on-primary/90 text-lg mb-8">
             Bénéficiez d'un mois d'essai gratuit et découvrez par vous-même

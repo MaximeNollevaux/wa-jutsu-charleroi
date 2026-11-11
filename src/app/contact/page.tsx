@@ -7,13 +7,15 @@ import {
   MapPinIcon,
   ClockIcon,
 } from '@heroicons/react/24/outline'
+import { faqContact } from './faq'
 
 // Le titre et la description vivent ICI, pas dans layout.tsx : en App Router,
 // les metadonnees de la page ecrasent celles du layout. Les layouts en
 // declaraient aussi, et personne ne les a jamais vues.
 export const metadata: Metadata = {
-  title: 'Contact & accès — 4 Rue de l\'Asie, Marcinelle',
-  description: 'Le dojo se trouve au 4 Rue de l\'Asie, 6001 Marcinelle. Téléphone, email et formulaire pour joindre le club. Cours le jeudi soir et le dimanche matin.',
+  title: 'Centre sportif « l\'Asie » : adresse à Marcinelle',
+  description:
+    'Centre sportif « l\'Asie » : dojo au 4 Rue de l\'Asie, 6001 Marcinelle. Cours le jeudi soir et le dimanche matin. Téléphone et formulaire.',
 }
 
 const contactInfo: Array<{
@@ -57,14 +59,15 @@ export default function ContactPage() {
       <section className="relative py-32 bg-dark-800">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-primary font-heading font-semibold uppercase tracking-widest mb-4">
-            Nous contacter
+            Accès &amp; contact · Marcinelle
           </p>
           <h1 className="font-heading font-extrabold text-5xl md:text-6xl uppercase mb-6">
-            Contact
+            Centre sportif «&nbsp;l&apos;Asie&nbsp;»
           </h1>
           <p className="text-dark-300 text-xl max-w-3xl mx-auto">
-            Une question ? N'hésitez pas à nous contacter par téléphone, email
-            ou via le formulaire ci-dessous.
+            Le dojo du Club CCAJT se trouve au complexe sportif l&apos;Asie,
+            4 Rue de l&apos;Asie, 6001 Marcinelle. Téléphone, e-mail ou formulaire
+            ci-dessous pour l&apos;accès et les cours.
           </p>
         </div>
       </section>
@@ -76,7 +79,7 @@ export default function ContactPage() {
             {/* Contact info */}
             <div>
               <h2 className="font-heading font-bold text-2xl uppercase mb-8">
-                Informations
+                Comment nous joindre&nbsp;?
               </h2>
               <div className="space-y-6">
                 {contactInfo.map((info) => {
@@ -155,7 +158,7 @@ export default function ContactPage() {
             <div className="lg:col-span-2">
               <div className="bg-dark-800 border border-dark-600 p-8">
                 <h2 className="font-heading font-bold text-2xl uppercase mb-6">
-                  Envoyez-nous un message
+                  Une question sur l&apos;accès ou les cours&nbsp;?
                 </h2>
                 <ContactForm />
               </div>
@@ -169,7 +172,8 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             subtitle="Localisation"
-            title="Venez nous rendre visite"
+            title="Où se trouve le centre sportif « l'Asie » ?"
+            description="Complexe sportif l'Asie — 4 Rue de l'Asie, 6001 Marcinelle. À environ dix minutes du centre de Charleroi. Parking à proximité ; vestiaires au rez-de-chaussée."
           />
 
           <div className="aspect-video max-w-5xl mx-auto bg-dark-700">
@@ -180,7 +184,7 @@ export default function ContactPage() {
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
-              title="Localisation du club"
+              title="Localisation du centre sportif l'Asie — Club CCAJT"
             />
           </div>
 
@@ -193,6 +197,26 @@ export default function ContactPage() {
             >
               Ouvrir dans Google Maps
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ — même source que le JSON-LD du layout */}
+      <section id="faq" className="py-20 lg:py-28 bg-dark-700">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            subtitle="Questions fréquentes"
+            title="Accès au centre sportif « l'Asie »"
+          />
+          <div className="space-y-6">
+            {faqContact.map((item) => (
+              <div key={item.question} className="bg-dark-800 border border-dark-600 p-6">
+                <h3 className="font-heading font-bold text-lg text-primary mb-3">
+                  {item.question}
+                </h3>
+                <p className="text-dark-300">{item.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -183,7 +183,10 @@ export default function CoursEnfantsPage() {
               <dd>
                 Une méthode de ju-jutsu traditionnel créée en 1982, sans
                 compétition ni classement, qui se travaille sur trois plans :
-                l&apos;état d&apos;esprit, la technique et le physique.
+                l&apos;état d&apos;esprit, la technique et le physique.{' '}
+                <Link href="/la-methode-wa-jutsu" className="text-primary hover:underline">
+                  Qu&apos;est-ce que la méthode Wa-Jutsu&nbsp;?
+                </Link>
               </dd>
             </div>
             <div>

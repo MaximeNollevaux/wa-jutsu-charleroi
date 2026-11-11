@@ -97,7 +97,11 @@ export function Location() {
             <div className="mt-8 pt-6 border-t border-dark-700">
               <p className="text-dark-400 text-sm">
                 <strong className="text-white">Accès :</strong> Parking disponible à proximité.
-                Le complexe dispose de vestiaires au rez-de-chaussée.
+                Le complexe dispose de vestiaires au rez-de-chaussée.{' '}
+                <a href="/contact" className="text-primary hover:underline">
+                  Centre sportif « l&apos;Asie » : adresse et plan d&apos;accès
+                </a>
+                .
               </p>
             </div>
           </div>
