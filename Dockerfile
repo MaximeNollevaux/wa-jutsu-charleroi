@@ -57,6 +57,14 @@ RUN chown nextjs:nodejs .next
 # Automatically leverage output traces to reduce image size
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# ⚠ Le commit livre, expose a l'EXECUTION et pas seulement a la construction :
+# c'est le conteneur qui tourne qui doit pouvoir repondre « quelle version
+# sers-tu ? ». `livrer` interroge /api/version a la fin d'une livraison et
+# REFUSE de conclure si ce commit n'y apparait pas.
+# « inconnu » quand l'image est construite a la main : dire qu'on ne sait pas
+# vaut mieux que rendre une valeur qui ressemble a une reponse.
+ARG COMMIT_SHA=inconnu
+ENV COMMIT_SHA=$COMMIT_SHA
 
 USER nextjs
 
