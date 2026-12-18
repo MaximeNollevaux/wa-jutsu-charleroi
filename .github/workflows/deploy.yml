@@ -1,0 +1,99 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+    # Un commit qui ne touche que de la documentation ne change pas l'image :
+    # la construire coute plusieurs minutes de quota Actions pour un resultat
+    # identique a l'octet pres.
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: [self-hosted, synara-fab]
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=
+
+      - name: Build and push
+        uses: docker/build-push-action@ca052bb54ab0790a636c9b5f226502c73d547a25 # v5
+        with:
+          builder: synara-fab
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+            NEXT_PUBLIC_SITE_URL=https://wa-jutsu-charleroi.be
+
+  deploy:
+    needs: build-and-push
+    runs-on: [self-hosted, synara-fab]
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 2222
+          envs: GOOGLE_AI_API_KEY,RESEND_API_KEY,GHCR_TOKEN
+          script: |
+            echo $GHCR_TOKEN | docker login ghcr.io -u maximenollevaux --password-stdin
+
+            cd /home/ubuntu/projects/wa-jutsu-charleroi
+
+            # Le .env est RÉÉCRIT à chaque déploiement : toute variable d'exécution
+            # doit donc venir d'ici. Jusqu'au 25/10/2026 seule la clé Google y
+            # était écrite — RESEND_API_KEY restait vide en production et les
+            # formulaires de contact et d'inscription ne pouvaient rien envoyer.
+            {
+              echo "GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}"
+              echo "RESEND_API_KEY=${RESEND_API_KEY}"
+            } > .env
+
+            docker compose pull
+            GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY} docker compose up -d --force-recreate
+            docker image prune -f
