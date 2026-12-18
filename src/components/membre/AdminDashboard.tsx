@@ -137,12 +137,12 @@ export function AdminDashboard({
   const pendingImages = imagePlaceholders.filter(p => p.status === 'review').length
 
   const tabs = [
-    { id: 'overview', name: 'Vue d\'ensemble', icon: UserGroupIcon },
+    { id: 'overview', name: 'Vue d\'ensemble', icon: UserGroupIcon, count: undefined },
     { id: 'members', name: 'Membres', icon: UserGroupIcon, count: activeMembers.length },
     { id: 'registrations', name: 'Inscriptions', icon: DocumentTextIcon, count: registrations.length },
     { id: 'payments', name: 'Paiements', icon: CreditCardIcon, count: pendingPayments.length },
     { id: 'messages', name: 'Messages', icon: EnvelopeIcon, count: messages.length },
-    { id: 'announcements', name: 'Annonces', icon: MegaphoneIcon },
+    { id: 'announcements', name: 'Annonces', icon: MegaphoneIcon, count: undefined },
     { id: 'images', name: 'Images IA', icon: PhotoIcon, count: pendingImages },
   ] as const
 
