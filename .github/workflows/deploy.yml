@@ -1,16 +1,30 @@
 name: Build and Deploy
 
+# ⚠ PLUS DE DECLENCHEMENT AUTOMATIQUE (depuis le 2026-09-27).
+#
+# Cette application se livre desormais depuis fab :
+#
+#     bash ~/poste-synara/fab/pousser-en-prod.sh ~/wa-jutsu-charleroi
+#
+# La livraison enchaine lint, typage, tests, construction, envoi direct de l'image
+# a la prod, redemarrage — puis interroge https://wa-jutsu-charleroi.be/api/version et REFUSE de
+# conclure si la production ne sert pas le commit demande. Une livraison y est
+# verifiee, pas declaree.
+#
+# Pourquoi on est sorti de GitHub Actions :
+#   - cancel-in-progress faisait ANNULER un deploiement par la poussee suivante,
+#     et `gh run watch --exit-status` sort avec 0 sur une annulation : on
+#     annoncait « reussi » sur une production inchangee ;
+#   - la file des runners est partagee : un deploiement attendait 15 minutes
+#     derriere la livraison d'une autre application ;
+#   - la limite d'API a ete atteinte le 2026-09-26, et la commande de verification
+#     a rendu un 403 qui ressemblait a un echec de deploiement. Dependre de GitHub
+#     pour SAVOIR ce qui tourne etait le vrai probleme.
+#
+# Ce workflow reste pour un repli manuel si fab est indisponible :
+#     gh workflow run deploy.yml
 on:
-  push:
-    branches:
-      - main
-    # Un commit qui ne touche que de la documentation ne change pas l'image :
-    # la construire coute plusieurs minutes de quota Actions pour un resultat
-    # identique a l'octet pres.
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-
+  workflow_dispatch:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
