@@ -147,6 +147,8 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
+          // Carte de chaleur (18/12) : affichable en cadre par one.synara.be et marketing.synara.be ; frame-ancestors prime sur X-Frame-Options.
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self' https://one.synara.be https://marketing.synara.be" },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
